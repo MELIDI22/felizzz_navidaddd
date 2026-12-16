@@ -60,8 +60,8 @@
     <div id="canvasWrapper" class="relative rounded-2xl overflow-hidden border-2 border-sky-300/40 shadow-[0_12px_35px_rgba(0,0,0,0.7)] bg-[#0b1936]">
       <canvas id="escenaCanvas"></canvas>
     </div>
-    <p id="textoGuia" class="mt-2 max-w-3xl text-center text-[9px] sm:text-xs text-sky-100 leading-relaxed px-2 shrink-0">
-      Tocá cada muñequito para que vaya a decorar el arbolito
+    <p id="textoGuia" class="mt-2 max-w-3xl text-center text-[9px] sm:text-xs text-sky-100 leading-relaxed px-2 shrink-0 invisible">
+      Toca los regalitosss!! 
     </p>
   </main>
 
@@ -460,21 +460,43 @@
 
       // Interruptor 8-bit al costado del árbol, más arriba
       const interruptor = {
-        x: 174,
-        y: 82,
+        x: 152,
+        y: 76,
         w: 14,
         h: 22
       };
 
-      // Parrilla 8-bit interactiva al costado del interruptor
+      // Parrilla 8-bit interactiva al costado del patio
       const parrilla = {
-        x: 206,
-        y: 146,
+        x: 210,
+        y: 158,
         abierta: false
       };
 
       // Partículas de humo de la carne asada
       const humoParrilla = [];
+
+      // Rocas y flores silvestres decorativas repartidas en el sector de pasto
+      const rocasDecorativas = [
+        { x: 16, y: 222, tipo: 'grande' },
+        { x: 96, y: 224, tipo: 'pequena' },
+        { x: 154, y: 222, tipo: 'mediana' },
+        { x: 224, y: 228, tipo: 'pequena' },
+        { x: 42, y: 262, tipo: 'pequena' },
+        { x: 206, y: 261, tipo: 'mediana' }
+      ];
+
+      const floresDecorativas = [
+        { x: 36, y: 226, color: '#f472b6', centro: '#ffffff' },
+        { x: 82, y: 220, color: '#fef08a', centro: '#f97316' },
+        { x: 122, y: 222, color: '#ffffff', centro: '#facc15' },
+        { x: 170, y: 220, color: '#f472b6', centro: '#fef08a' },
+        { x: 212, y: 223, color: '#38bdf8', centro: '#ffffff' },
+        { x: 26, y: 254, color: '#fef08a', centro: '#ef4444' },
+        { x: 84, y: 258, color: '#38bdf8', centro: '#fef08a' },
+        { x: 158, y: 257, color: '#fef08a', centro: '#ef4444' },
+        { x: 216, y: 248, color: '#ffffff', centro: '#facc15' }
+      ];
 
       // Pastos grandes interactivos que se cortan al tocarlos y vuelven a crecer
       const pastosGrandes = [
@@ -732,17 +754,11 @@
       }
 
       function actualizarTextoGuia() {
-        if (!todosDecoraron()) {
-          const faltan = familia.filter(function (p) { return !p.decorado; }).length;
-          textoGuia.textContent = faltan === 6
-            ? 'Tocá cada muñequito para que vaya a decorar el arbolito'
-            : '¡Muy bien! Faltan ' + faltan + ' por decorar (Mamá de Samu coloca la estrella)';
-        } else if (!lucesEncendidas) {
-          textoGuia.textContent = '¡Arbolito listo! Tocá el interruptor para prender el arbolito';
-        } else if (!todosRecibieronRegalos()) {
-          textoGuia.textContent = 'Koda está repartiendo los regalos...';
+        textoGuia.textContent = 'Toca los regalitosss!! ';
+        if (todosRecibieronRegalos()) {
+          textoGuia.classList.remove('invisible');
         } else {
-          textoGuia.textContent = '¡Felices fiestas! Tocá los regalos sobre cada cabeza para ver sus deseos';
+          textoGuia.classList.add('invisible');
         }
       }
 
@@ -858,6 +874,168 @@
         pxRect(hx, hy - 1, 1, 1, '#fef08a');
       }
 
+      function dibujarCasaClasicaDosPisos() {
+        const x = 15;
+        const w = 76;
+        const baseY = 136;
+
+        // Chimenea clásica de ladrillo con remate de piedra
+        pxRect(x + 11, 50, 7, 13, '#7f1d1d');
+        pxRect(x + 12, 51, 2, 11, '#991b1b');
+        pxRect(x + 10, 49, 9, 2, '#cbd5e1');
+
+        // Techo clásico a dos aguas (y = 56 a 76)
+        for (let r = 0; r < 20; r++) {
+          const inset = Math.floor((19 - r) * 0.65);
+          const rx = x - 2 + inset;
+          const rw = w + 4 - inset * 2;
+          const colTeja = (r % 3 === 0) ? '#7f1d1d' : '#991b1b';
+          pxRect(rx, 56 + r, rw, 1, colTeja);
+          pxRect(rx, 56 + r, 2, 1, '#b91c1c');
+          pxRect(rx + rw - 2, 56 + r, 2, 1, '#450a0a');
+        }
+        // Cornisa / alero del techo
+        pxRect(x - 3, 75, w + 6, 2, '#e2e8f0');
+        pxRect(x - 3, 77, w + 6, 1, '#64748b');
+
+        // Frontón triangular central (ático clásico)
+        const gx = x + Math.floor(w / 2);
+        for (let gr = 0; gr < 14; gr++) {
+          const gw = gr * 2 + 2;
+          pxRect(gx - Math.floor(gw / 2), 61 + gr, gw, 1, '#f5f5dc');
+          pxRect(gx - Math.floor(gw / 2), 61 + gr, 1, 1, '#cbd5e1');
+          pxRect(gx + Math.floor(gw / 2) - 1, 61 + gr, 1, 1, '#cbd5e1');
+        }
+        // Ventanita del ático
+        pxRect(gx - 3, 67, 6, 6, '#475569');
+        pxRect(gx - 2, 68, 4, 4, '#fde047');
+        pxRect(gx, 68, 1, 4, '#78350f');
+        pxRect(gx - 2, 70, 4, 1, '#78350f');
+
+        // Segundo piso (y = 78 a 105)
+        pxRect(x, 78, w, 27, '#f5f5dc');
+        pxRect(x, 78, 2, 27, '#e7e5e4');
+        pxRect(x + w - 2, 78, 2, 27, '#d6d3d1');
+        for (let sy = 81; sy < 104; sy += 4) {
+          pxRect(x + 2, sy, w - 4, 1, '#e7e5e4');
+        }
+
+        // Tres ventanas clásicas del segundo piso con contraventanas y luz cálida
+        const ventanasPiso2 = [x + 9, x + 33, x + 57];
+        ventanasPiso2.forEach(function (vx) {
+          // Contraventanas laterales
+          pxRect(vx - 2, 83, 2, 14, '#1e3a8a');
+          pxRect(vx + 10, 83, 2, 14, '#1e3a8a');
+          // Marco blanco y cristal iluminado
+          pxRect(vx, 82, 10, 16, '#ffffff');
+          pxRect(vx + 1, 83, 8, 14, lucesEncendidas ? '#fef08a' : '#fde047');
+          pxRect(vx + 1, 83, 8, 4, '#f59e0b');
+          // Cruceta de ventana
+          pxRect(vx + 4, 83, 1, 14, '#ffffff');
+          pxRect(vx + 1, 90, 8, 1, '#ffffff');
+          // Alféizar
+          pxRect(vx - 1, 98, 12, 1, '#94a3b8');
+        });
+
+        // Moldura divisoria entre el segundo y primer piso (y = 105 a 107)
+        pxRect(x - 1, 105, w + 2, 2, '#cbd5e1');
+        pxRect(x - 1, 107, w + 2, 1, '#64748b');
+
+        // Primer piso (y = 108 a 136)
+        pxRect(x, 108, w, baseY - 108, '#f5f5dc');
+        pxRect(x, 108, 2, baseY - 108, '#e7e5e4');
+        pxRect(x + w - 2, 108, 2, baseY - 108, '#d6d3d1');
+        for (let sy = 111; sy < 132; sy += 4) {
+          pxRect(x + 2, sy, w - 4, 1, '#e7e5e4');
+        }
+
+        // Base de piedra de la casa
+        pxRect(x - 1, baseY - 4, w + 2, 4, '#64748b');
+        pxRect(x - 1, baseY - 4, w + 2, 1, '#94a3b8');
+
+        // Ventanas clásicas del primer piso (izquierda y derecha de la puerta)
+        const ventanasPiso1 = [x + 10, x + 54];
+        ventanasPiso1.forEach(function (vx) {
+          pxRect(vx - 2, 113, 2, 13, '#1e3a8a');
+          pxRect(vx + 12, 113, 2, 13, '#1e3a8a');
+          pxRect(vx, 112, 12, 15, '#ffffff');
+          pxRect(vx + 1, 113, 10, 13, lucesEncendidas ? '#fef08a' : '#fde047');
+          pxRect(vx + 1, 113, 10, 3, '#f59e0b');
+          pxRect(vx + 5, 113, 1, 13, '#ffffff');
+          pxRect(vx + 1, 119, 10, 1, '#ffffff');
+          pxRect(vx - 1, 127, 14, 1, '#94a3b8');
+        });
+
+        // Puerta principal clásica en el centro con tejadillo y farolitos
+        const dx = x + 33;
+        // Tejadillo de entrada
+        pxRect(dx - 3, 111, 16, 2, '#7f1d1d');
+        pxRect(dx - 2, 113, 14, 1, '#cbd5e1');
+        // Marco y puerta de madera
+        pxRect(dx, 114, 10, baseY - 114, '#ffffff');
+        pxRect(dx + 1, 115, 8, baseY - 115, '#78350f');
+        pxRect(dx + 2, 117, 6, 4, '#fde047');
+        pxRect(dx + 7, 125, 1, 1, '#facc15');
+        // Farolitos cálidos a los lados de la puerta
+        pxRect(dx - 2, 117, 1, 2, '#fde047');
+        pxRect(dx + 11, 117, 1, 2, '#fde047');
+      }
+
+      function dibujarAuto8Bit(x, baseY, paleta) {
+        // Cabina / techo del auto (12px ancho, 4px alto)
+        pxRect(x + 4, baseY - 11, 12, 4, paleta.cuerpo);
+        pxRect(x + 5, baseY - 11, 10, 1, paleta.brillo);
+
+        // Ventanillas delantera y trasera
+        pxRect(x + 5, baseY - 10, 4, 3, '#0f172a');
+        pxRect(x + 11, baseY - 10, 4, 3, '#0f172a');
+        pxRect(x + 6, baseY - 10, 2, 1, '#7dd3fc');
+        pxRect(x + 12, baseY - 10, 2, 1, '#7dd3fc');
+
+        // Carrocería principal (20px ancho, 5px alto)
+        pxRect(x, baseY - 7, 20, 5, paleta.cuerpo);
+        pxRect(x + 1, baseY - 7, 18, 1, paleta.brillo);
+        pxRect(x, baseY - 3, 20, 1, paleta.sombra);
+
+        // Detalle lateral y manija
+        pxRect(x + 6, baseY - 5, 8, 1, paleta.brillo);
+
+        // Faro delantero y luz trasera
+        pxRect(x, baseY - 6, 1, 2, '#fef08a');
+        pxRect(x + 19, baseY - 6, 1, 2, '#ef4444');
+
+        // Ruedas con rines plateados
+        pxRect(x + 3, baseY - 3, 4, 3, '#09090b');
+        pxRect(x + 13, baseY - 3, 4, 3, '#09090b');
+        pxRect(x + 4, baseY - 2, 2, 2, '#e2e8f0');
+        pxRect(x + 14, baseY - 2, 2, 2, '#e2e8f0');
+      }
+
+      function dibujarAutosEstacionados() {
+        const baseY = 136;
+
+        // 1. Auto gris estacionado
+        dibujarAuto8Bit(162, baseY, {
+          cuerpo: '#94a3b8',
+          brillo: '#cbd5e1',
+          sombra: '#475569'
+        });
+
+        // 2. Auto azul oscuro estacionado
+        dibujarAuto8Bit(184, baseY, {
+          cuerpo: '#1e3a8a',
+          brillo: '#3b82f6',
+          sombra: '#172554'
+        });
+
+        // 3. Auto negro estacionado
+        dibujarAuto8Bit(206, baseY, {
+          cuerpo: '#18181b',
+          brillo: '#52525b',
+          sombra: '#09090b'
+        });
+      }
+
       function dibujarFondoYLucesLaterales() {
         const sx = canvas.width / VW;
         const sy = canvas.height / VH;
@@ -900,52 +1078,75 @@
           pxRect(x, hColina, 1, 2, '#166534');
         }
 
-        // Piso de ladrillos en 8 bits hasta donde están las personas (y = 136 a 206)
-        const limiteLadrillosY = 206;
-        pxRect(0, 136, VW, limiteLadrillosY - 136, '#4a251d');
-        // Borde superior del patio de ladrillos
-        pxRect(0, 136, VW, 2, '#9c4331');
-        pxRect(0, 136, VW, 1, '#b85844');
+        // Casita clásica de dos pisos y tres autos estacionados al fondo
+        dibujarCasaClasicaDosPisos();
+        dibujarAutosEstacionados();
 
-        const tonosLadrillo = ['#8c3b2b', '#9c4331', '#7d3224', '#a34937'];
-        const altoFila = 5;
-        const anchoLadrillo = 12;
-        let filaIdx = 0;
-        for (let by = 139; by < limiteLadrillosY - 2; by += altoFila) {
-          const desfase = (filaIdx % 2 === 1) ? -Math.floor(anchoLadrillo / 2) : 0;
-          const altoReal = Math.min(altoFila - 1, limiteLadrillosY - 2 - by);
-          if (altoReal > 0) {
-            let colIdx = 0;
-            for (let bx = desfase; bx < VW; bx += anchoLadrillo) {
-              const xIni = Math.max(0, bx);
-              const xFin = Math.min(VW, bx + anchoLadrillo - 1);
-              if (xFin > xIni) {
-                const tono = tonosLadrillo[(filaIdx * 3 + colIdx * 5) % tonosLadrillo.length];
-                pxRect(xIni, by, xFin - xIni, altoReal, tono);
-                if ((filaIdx + colIdx) % 3 === 0) {
-                  pxRect(xIni, by, xFin - xIni, 1, '#b85844');
-                }
-              }
-              colIdx++;
-            }
-          }
-          filaIdx++;
-        }
-        // Cordón / borde de ladrillo que separa el patio del pasto de Koda
-        pxRect(0, limiteLadrillosY - 2, VW, 2, '#6b2b1f');
-        pxRect(0, limiteLadrillosY - 2, VW, 1, '#a34937');
+        // Piso liso sin líneas en color gris donde están las personas (y = 136 a 208)
+        const inicioPisoY = 136;
+        const inicioPastoY = 208;
+        pxRect(0, inicioPisoY, VW, inicioPastoY - inicioPisoY, '#9ca3af');
 
-        // Espacio de Koda: todo pasto verde en 8 bits (y = 206 hasta el final)
-        pxRect(0, limiteLadrillosY, VW, VH - limiteLadrillosY, '#166534');
-        pxRect(0, limiteLadrillosY, VW, 2, '#22c55e');
-        for (let row = limiteLadrillosY + 5; row < VH; row += 8) {
-          const offset = ((row - limiteLadrillosY) % 16 < 8) ? 8 : 20;
+        // El resto es pasto verde en estilo 8 bits (y = 208 hasta VH)
+        pxRect(0, inicioPastoY, VW, VH - inicioPastoY, '#166534');
+        pxRect(0, inicioPastoY, VW, 1, '#15803d');
+        pxRect(0, inicioPastoY + 1, VW, 1, '#22c55e');
+
+        // Briznas y textura clásica de pasto repartidas por el césped inferior
+        for (let row = inicioPastoY + 5; row < VH; row += 8) {
+          const offset = ((row - inicioPastoY) % 16 < 8) ? 8 : 19;
           for (let col = offset; col < VW - 8; col += 22) {
             pxRect(col, row, 1, 2, '#22c55e');
             pxRect(col + 2, row - 1, 1, 3, '#4ade80');
             pxRect(col + 4, row + 1, 2, 1, '#14532d');
           }
         }
+
+        // Algunas rocas en estilo 8 bits repartidas por el césped
+        rocasDecorativas.forEach(function (r) {
+          const rx = r.x;
+          const ry = r.y;
+          if (r.tipo === 'grande') {
+            pxRect(rx - 5, ry, 11, 1, 'rgba(5, 46, 22, 0.55)');
+            pxRect(rx - 4, ry - 4, 9, 4, '#64748b');
+            pxRect(rx - 3, ry - 5, 6, 1, '#94a3b8');
+            pxRect(rx - 3, ry - 4, 4, 1, '#cbd5e1');
+            pxRect(rx - 4, ry - 1, 9, 1, '#334155');
+            pxRect(rx + 2, ry - 3, 3, 2, '#475569');
+            // Briznas abrazando la base de la roca
+            pxRect(rx - 5, ry - 1, 1, 2, '#22c55e');
+            pxRect(rx + 4, ry - 1, 1, 2, '#4ade80');
+          } else if (r.tipo === 'mediana') {
+            pxRect(rx - 4, ry, 8, 1, 'rgba(5, 46, 22, 0.5)');
+            pxRect(rx - 3, ry - 3, 6, 3, '#64748b');
+            pxRect(rx - 2, ry - 4, 4, 1, '#cbd5e1');
+            pxRect(rx - 3, ry - 1, 6, 1, '#334155');
+            pxRect(rx - 4, ry - 1, 1, 1, '#22c55e');
+          } else {
+            pxRect(rx - 2, ry, 5, 1, 'rgba(5, 46, 22, 0.45)');
+            pxRect(rx - 2, ry - 2, 4, 2, '#64748b');
+            pxRect(rx - 1, ry - 2, 2, 1, '#cbd5e1');
+            pxRect(rx - 2, ry - 1, 4, 1, '#475569');
+          }
+        });
+
+        // Algunas flores silvestres en estilo 8 bits repartidas por el césped
+        floresDecorativas.forEach(function (f, idx) {
+          const fx = f.x;
+          const fy = f.y;
+          const vaiven = Math.round(Math.sin(frameCount * 0.06 + idx * 1.3) * 0.6);
+          // Tallito y hojitas verdes
+          pxRect(fx, fy - 2, 1, 3, '#22c55e');
+          pxRect(fx - 1, fy - 1, 1, 1, '#4ade80');
+          pxRect(fx + 1, fy - 1, 1, 1, '#15803d');
+          // Pétalos y centro brillante
+          const pxFlor = fx + vaiven;
+          pxRect(pxFlor - 1, fy - 4, 1, 1, f.color);
+          pxRect(pxFlor + 1, fy - 4, 1, 1, f.color);
+          pxRect(pxFlor - 1, fy - 2, 1, 1, f.color);
+          pxRect(pxFlor + 1, fy - 2, 1, 1, f.color);
+          pxRect(pxFlor, fy - 3, 1, 1, f.centro);
+        });
 
         // Lucecitas navideñas colgando a los costados izquierdo y derecho
         const coloresBombillas = [
@@ -1130,7 +1331,7 @@
           pxRect(x + 4, headY + 1, 1, 3, p.peloColor);
         }
 
-        // Dos ojitos negros + parpadeo natural
+        // Dos ojitos negros con un micro-píxel de brillo + parpadeo natural
         const ojoY = headY + 3;
         if (p.parpadeo > 0) {
           pxRect(x - 3, ojoY + 1, 2, 1, '#09090b');
@@ -1138,6 +1339,9 @@
         } else {
           pxRect(x - 3, ojoY, 2, 2, '#09090b');
           pxRect(x + 1, ojoY, 2, 2, '#09090b');
+          // Destello diminuto en cada ojito
+          pxRect(x - 2.75, ojoY + 0.25, 0.5, 0.5, '#ffffff');
+          pxRect(x + 1.25, ojoY + 0.25, 0.5, 0.5, '#ffffff');
         }
 
         // Barba para Papá de Samu
@@ -1160,10 +1364,10 @@
 
         // Nombre compacto debajo de cada integrante (soporta 1 o 2 líneas)
         if (Array.isArray(p.nombre)) {
-          drawPixelTextCentered(p.nombre[0], p.homeX, p.homeY + 3, '#ffffff', '#2b140e');
-          drawPixelTextCentered(p.nombre[1], p.homeX, p.homeY + 9, '#ffffff', '#2b140e');
+          drawPixelTextCentered(p.nombre[0], p.homeX, p.homeY + 3, '#ffffff', '#0f172a');
+          drawPixelTextCentered(p.nombre[1], p.homeX, p.homeY + 9, '#ffffff', '#0f172a');
         } else {
-          drawPixelTextCentered(p.nombre, p.homeX, p.homeY + 3, '#ffffff', '#2b140e');
+          drawPixelTextCentered(p.nombre, p.homeX, p.homeY + 3, '#ffffff', '#0f172a');
         }
       }
 
@@ -1185,52 +1389,62 @@
           pxRect(rx, y + dy, w, h, color);
         }
 
-        // Sombra en el pasto
-        pxRect(x - 6, Math.round(m.y), 12, 1, 'rgba(5, 46, 22, 0.45)');
+        // Sombra en el pasto acorde al tamaño grande de Koda
+        pxRect(x - 8, Math.round(m.y), 16, 1, 'rgba(5, 46, 22, 0.45)');
 
-        // Koda: Pastor Alemán negro con patas marrón claro y collar verde
+        // Koda: Pastor Alemán grande (llega hasta el cuello de cada persona)
         // Cola negra con punta marrón claro
-        mRect(-7, -7 - bob, 2, 3, '#18181b');
-        mRect(-8, -8 - bob, 1, 2, '#d97706');
+        mRect(-9, -8 - bob, 2, 3, '#18181b');
+        mRect(-10, -10 - bob, 2, 3, '#18181b');
+        mRect(-11, -11 - bob, 1, 2, '#d97706');
 
-        // Cuerpo / lomo negro y pecho marrón claro
-        mRect(-5, -6 - bob, 9, 4, '#18181b');
-        mRect(2, -5 - bob, 2, 3, '#d97706');
+        // Patas marrón claro fuertes
+        mRect(-6, -4, 2, 4, '#b45309');
+        mRect(-5, -4, 2, 4, '#d97706');
+        mRect(-6, -1, 3, 1, '#f59e0b');
+        mRect(2, -4, 2, 4, '#b45309');
+        mRect(3, -4, 2, 4, '#d97706');
+        mRect(3, -1, 3, 1, '#f59e0b');
 
-        // Patas marrón claro
-        mRect(-4, -2, 2, 2, '#d97706');
-        mRect(-1, -2, 2, 2, '#b45309');
-        mRect(2, -2, 2, 2, '#d97706');
+        // Cuerpo robusto: lomo negro y pecho marrón claro
+        mRect(-7, -9 - bob, 12, 5, '#18181b');
+        mRect(-6, -9 - bob, 8, 1, '#27272a');
+        mRect(2, -8 - bob, 4, 4, '#d97706');
+        mRect(-5, -5 - bob, 9, 1, '#b45309');
 
         // Collar verde con plaquita dorada
-        mRect(1, -6 - bob, 4, 1, '#22c55e');
-        mRect(4, -5 - bob, 1, 1, '#facc15');
+        mRect(2, -9 - bob, 5, 1, '#22c55e');
+        mRect(6, -8 - bob, 1, 1, '#facc15');
 
-        // Cabeza de pastor alemán (marrón claro con hocico/máscara negra)
-        mRect(1, -11 - bob, 5, 5, '#d97706');
-        mRect(4, -9 - bob, 3, 3, '#18181b');
-        mRect(6, -9 - bob, 1, 1, '#09090b');
+        // Cabeza de pastor alemán (hasta el cuello de las personas)
+        mRect(1, -14 - bob, 6, 6, '#d97706');
+        mRect(1, -14 - bob, 4, 1, '#b45309');
+        // Hocico y máscara negra característica
+        mRect(5, -12 - bob, 4, 3, '#18181b');
+        mRect(8, -12 - bob, 1, 1, '#09090b');
+        mRect(5, -10 - bob, 3, 1, '#09090b');
 
-        // Orejas puntiagudas características de pastor alemán
-        mRect(1, -13 - bob, 1, 2, '#18181b');
-        mRect(4, -13 - bob, 1, 2, '#18181b');
+        // Orejas puntiagudas grandes
+        mRect(1, -17 - bob, 2, 3, '#18181b');
+        mRect(4, -17 - bob, 2, 3, '#18181b');
+        mRect(4, -16 - bob, 1, 2, '#b45309');
 
         // Ojito expresivo (con ceño fruncido si está enojado por el pasto)
-        mRect(3, -10 - bob, 1, 1, '#ffffff');
-        mRect(4, -10 - bob, 1, 1, '#09090b');
+        mRect(4, -13 - bob, 1, 1, '#ffffff');
+        mRect(5, -13 - bob, 1, 1, '#09090b');
         if (m.estado === 'enojado_pasto') {
-          mRect(3, -11 - bob, 2, 1, '#ef4444');
+          mRect(4, -14 - bob, 2, 1, '#ef4444');
         }
 
         // Mini gorrito navideño entre las orejas
-        mRect(2, -13 - bob, 2, 1, '#ffffff');
-        mRect(2, -15 - bob, 2, 2, '#dc2626');
-        mRect(1, -15 - bob, 1, 1, '#ffffff');
+        mRect(2, -17 - bob, 3, 1, '#ffffff');
+        mRect(2, -19 - bob, 2, 2, '#dc2626');
+        mRect(1, -19 - bob, 1, 1, '#ffffff');
 
         // Símbolo de enojo en 8 bits cuando salta reclamando por el pasto
         if (m.estado === 'enojado_pasto') {
-          const ex = x + (dir === 1 ? 6 : -9);
-          const ey = y - 19;
+          const ex = x + (dir === 1 ? 8 : -11);
+          const ey = y - 23;
           pxRect(ex, ey, 1, 2, '#ef4444');
           pxRect(ex + 2, ey, 1, 2, '#ef4444');
           pxRect(ex, ey + 3, 1, 2, '#ef4444');
@@ -1333,8 +1547,8 @@
         const cx = x + Math.floor(w / 2);
 
         // Poste hasta el suelo y caja del interruptor al costado del árbol
-        pxRect(x + 5, y + h, 4, 44, '#475569');
-        pxRect(x + 3, y + h + 43, 8, 2, '#334155');
+        pxRect(x + 5, y + h, 4, 40, '#475569');
+        pxRect(x + 3, y + h + 39, 8, 2, '#334155');
         pxRect(x, y, w, h, '#1e293b');
         pxRect(x + 1, y + 1, w - 2, h - 2, lucesEncendidas ? '#14532d' : '#334155');
 
@@ -1738,7 +1952,7 @@
               const destY = p.homeY - 22;
               m.dir = destX < m.x ? -1 : 1;
               r.x = m.x;
-              r.y = m.y - 11;
+              r.y = m.y - 15;
               if (moverHacia(m, destX, destY + 8, VELOCIDAD_MASCOTA)) {
                 r.x = destX;
                 r.y = destY;
@@ -1775,7 +1989,7 @@
           if (m.estado === 'a_pasto') {
             const objetivo = m.pastoObjetivo || pastosGrandes[0];
             const ladoIzq = objetivo.x < m.homeX;
-            const destX = ladoIzq ? (objetivo.x + 15) : (objetivo.x - 15);
+            const destX = ladoIzq ? (objetivo.x + 17) : (objetivo.x - 17);
             const destY = objetivo.y;
             m.dir = destX < m.x ? -1 : 1;
             if (moverHacia(m, destX, destY, VELOCIDAD_MASCOTA_RAPIDA)) {
@@ -1915,8 +2129,8 @@
 
         // 2. Comprobar toque en el interruptor 8-bit una vez decorado el árbol
         if (todosDecoraron() && !lucesEncendidas) {
-          if (vx >= interruptor.x - 16 && vx <= interruptor.x + interruptor.w + 16 &&
-              vy >= interruptor.y - 26 && vy <= interruptor.y + interruptor.h + 44) {
+          if (vx >= interruptor.x - 14 && vx <= interruptor.x + interruptor.w + 14 &&
+              vy >= interruptor.y - 26 && vy <= interruptor.y + interruptor.h + 40) {
             lucesEncendidas = true;
             tocarEfecto('switch');
             iniciarMusica();
@@ -1957,14 +2171,14 @@
         // 4. Comprobar toque sobre Koda para que salgan corazones
         for (let i = 0; i < mascotas.length; i++) {
           const m = mascotas[i];
-          if (Math.abs(vx - m.x) <= 14 && vy >= m.y - 18 && vy <= m.y + 10) {
+          if (Math.abs(vx - m.x) <= 16 && vy >= m.y - 22 && vy <= m.y + 10) {
             m.saltoTimer = 14;
             tocarEfecto('mascota');
             const coloresCorazon = ['#f43f5e', '#fb7185', '#ec4899'];
             for (let c = 0; c < 3; c++) {
               corazonesMascotas.push({
                 x: m.x + (c - 1) * 4,
-                y: m.y - 14 - c * 2,
+                y: m.y - 19 - c * 2,
                 vx: (c - 1) * 0.12,
                 vy: 0.22 + c * 0.04,
                 fase: c * 1.4,
@@ -1972,7 +2186,7 @@
                 color: coloresCorazon[c % coloresCorazon.length]
               });
             }
-            crearDestellos(m.x, m.y - 12, 6, ['#fda4af', '#ffffff', '#f43f5e']);
+            crearDestellos(m.x, m.y - 16, 6, ['#fda4af', '#ffffff', '#f43f5e']);
             return;
           }
         }
