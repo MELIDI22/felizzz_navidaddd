@@ -39,7 +39,6 @@
 </head>
 <body class="flex flex-col items-center justify-between py-2 px-2 sm:py-3 sm:px-4 bg-gradient-to-b from-[#060d1f] via-[#0d1d3d] to-[#081226]">
 
-  <!-- Encabezado compacto -->
   <header id="topHeader" class="w-full max-w-3xl flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/85 border border-sky-400/30 shadow-lg shrink-0">
     <div class="flex items-center gap-2 min-w-0">
       <span class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-300 animate-pulse shrink-0"></span>
@@ -55,7 +54,6 @@
     </div>
   </header>
 
-  <!-- Contenedor principal del lienzo 8-bit grande y adaptable a iPhone, Android y PC -->
   <main class="w-full flex-1 flex flex-col items-center justify-center min-h-0 py-1">
     <div id="canvasWrapper" class="relative rounded-2xl overflow-hidden border-2 border-sky-300/40 shadow-[0_12px_35px_rgba(0,0,0,0.7)] bg-[#0b1936]">
       <canvas id="escenaCanvas"></canvas>
@@ -75,11 +73,9 @@
       const btnAudio = document.getElementById('btnAudio');
       const btnReiniciar = document.getElementById('btnReiniciar');
 
-      // Resolución virtual pixel-art 8-bit (proporción 8:9)
       const VW = 240;
       const VH = 270;
 
-      // Ajuste explícito de dimensiones para iPhone, Android, PC e iframes
       function ajustarCanvas() {
         const vwPx = Math.max(window.innerWidth || document.documentElement.clientWidth || 360, 260);
         const vhPx = Math.max(window.innerHeight || document.documentElement.clientHeight || 600, 360);
@@ -110,7 +106,6 @@
       });
       ajustarCanvas();
 
-      // Utilidad de dibujo en píxeles virtuales
       function pxRect(vx, vy, vw, vh, color) {
         const sx = canvas.width / VW;
         const sy = canvas.height / VH;
@@ -122,7 +117,6 @@
         ctx.fillRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
       }
 
-      // Tipografía bitmap compacta 3x5 para nombres nítidos sin saturación
       const GLYPHS_3X5 = {
         'A': ['010', '101', '111', '101', '101'],
         'B': ['110', '101', '110', '101', '110'],
@@ -175,9 +169,6 @@
         }
       }
 
-      // =========================================================
-      // AUDIO 8-BIT: MELODÍA DE LUCES NAVIDEÑAS ANTIGUAS (8 VILLANCICOS)
-      // =========================================================
       let audioCtx = null;
       let audioHabilitado = true;
       let musicaActiva = false;
@@ -192,9 +183,7 @@
         R: 0
       };
 
-      // Secuencia clásica de los 8 villancicos del chip navideño nostálgico
       const MELODIA_LUCES = [
-        // 1. Jingle Bells
         ['E5', 160], ['E5', 160], ['E5', 320],
         ['E5', 160], ['E5', 160], ['E5', 320],
         ['E5', 160], ['G5', 160], ['C5', 220], ['D5', 110], ['E5', 450], ['R', 100],
@@ -202,28 +191,23 @@
         ['F5', 160], ['E5', 160], ['E5', 160], ['E5', 100], ['E5', 100],
         ['E5', 160], ['D5', 160], ['D5', 160], ['E5', 160], ['D5', 300], ['G5', 320], ['R', 180],
 
-        // 2. Santa Claus Is Coming to Town
         ['G4', 140], ['E5', 160], ['D5', 160], ['C5', 220], ['G4', 240],
         ['G4', 120], ['G4', 120], ['E5', 160], ['D5', 160], ['C5', 220], ['A4', 320],
         ['A4', 140], ['F5', 160], ['E5', 160], ['D5', 220], ['B4', 320],
         ['G5', 160], ['G5', 160], ['F5', 160], ['D5', 160], ['E5', 380], ['R', 180],
 
-        // 3. Noche de Paz (Silent Night)
         ['G4', 280], ['A4', 120], ['G4', 200], ['E4', 420],
         ['G4', 280], ['A4', 120], ['G4', 200], ['E4', 420],
         ['D5', 320], ['D5', 160], ['B4', 420],
         ['C5', 320], ['C5', 160], ['G4', 420], ['R', 180],
 
-        // 4. Joy to the World
         ['C5', 240], ['B4', 180], ['A4', 110], ['G4', 320], ['F4', 140],
         ['E4', 220], ['D4', 220], ['C4', 360],
         ['G4', 140], ['A4', 320], ['A4', 140], ['B4', 320], ['B4', 140], ['C5', 420], ['R', 180],
 
-        // 5. Rodolfo el Reno
         ['G4', 140], ['A4', 200], ['G4', 140], ['E4', 220], ['C5', 220], ['A4', 220], ['G4', 360],
         ['G4', 120], ['A4', 120], ['G4', 120], ['A4', 120], ['G4', 220], ['C5', 220], ['B4', 400], ['R', 180],
 
-        // 6. We Wish You a Merry Christmas
         ['D4', 170], ['G4', 170], ['G4', 100], ['A4', 100], ['G4', 100], ['Fs4', 100],
         ['E4', 170], ['E4', 170], ['E4', 170],
         ['A4', 170], ['A4', 100], ['B4', 100], ['A4', 100], ['G4', 100],
@@ -232,11 +216,9 @@
         ['G4', 170], ['E4', 170], ['D4', 100], ['D4', 100],
         ['E4', 170], ['A4', 170], ['Fs4', 170], ['G4', 380], ['R', 180],
 
-        // 7. Adeste Fideles
         ['G4', 220], ['G4', 320], ['D4', 180], ['G4', 220], ['A4', 320], ['D4', 240],
         ['B4', 200], ['A4', 200], ['B4', 200], ['C5', 200], ['B4', 320], ['A4', 220], ['G4', 360], ['R', 180],
 
-        // 8. Hark! The Herald Angels Sing
         ['D4', 180], ['G4', 240], ['G4', 140], ['Fs4', 180], ['G4', 240], ['B4', 240], ['B4', 180], ['A4', 360],
         ['D5', 240], ['D5', 180], ['D5', 140], ['C5', 180], ['B4', 240], ['A4', 240], ['B4', 400], ['R', 260]
       ];
@@ -314,6 +296,36 @@
           tocarTonoPiezo(587.33, 90, 0.065);
           setTimeout(function () { tocarTonoPiezo(739.99, 90, 0.065); }, 85);
           setTimeout(function () { tocarTonoPiezo(880.00, 180, 0.065); }, 170);
+        } else if (tipo === 'regalo_papa_samu') {
+          tocarTonoPiezo(392.00, 80, 0.065);
+          setTimeout(function () { tocarTonoPiezo(493.88, 80, 0.065); }, 75);
+          setTimeout(function () { tocarTonoPiezo(587.33, 80, 0.065); }, 150);
+          setTimeout(function () { tocarTonoPiezo(783.99, 190, 0.065); }, 225);
+        } else if (tipo === 'regalo_mama_samu') {
+          tocarTonoPiezo(523.25, 85, 0.065);
+          setTimeout(function () { tocarTonoPiezo(659.25, 85, 0.065); }, 80);
+          setTimeout(function () { tocarTonoPiezo(783.99, 85, 0.065); }, 160);
+          setTimeout(function () { tocarTonoPiezo(1046.50, 190, 0.065); }, 240);
+        } else if (tipo === 'regalo_bren') {
+          tocarTonoPiezo(659.25, 70, 0.06);
+          setTimeout(function () { tocarTonoPiezo(880.00, 70, 0.06); }, 65);
+          setTimeout(function () { tocarTonoPiezo(987.77, 70, 0.06); }, 130);
+          setTimeout(function () { tocarTonoPiezo(1318.51, 180, 0.06); }, 195);
+        } else if (tipo === 'regalo_leo') {
+          tocarTonoPiezo(440.00, 75, 0.065);
+          setTimeout(function () { tocarTonoPiezo(554.37, 75, 0.065); }, 70);
+          setTimeout(function () { tocarTonoPiezo(659.25, 75, 0.065); }, 140);
+          setTimeout(function () { tocarTonoPiezo(880.00, 185, 0.065); }, 210);
+        } else if (tipo === 'regalo_migue') {
+          tocarTonoPiezo(493.88, 75, 0.065);
+          setTimeout(function () { tocarTonoPiezo(659.25, 75, 0.065); }, 70);
+          setTimeout(function () { tocarTonoPiezo(739.99, 75, 0.065); }, 140);
+          setTimeout(function () { tocarTonoPiezo(987.77, 185, 0.065); }, 210);
+        } else if (tipo === 'regalo_samu') {
+          tocarTonoPiezo(587.33, 65, 0.065);
+          setTimeout(function () { tocarTonoPiezo(783.99, 65, 0.065); }, 60);
+          setTimeout(function () { tocarTonoPiezo(987.77, 65, 0.065); }, 120);
+          setTimeout(function () { tocarTonoPiezo(1174.66, 200, 0.065); }, 180);
         } else if (tipo === 'mascota') {
           tocarTonoPiezo(783.99, 65, 0.05);
           setTimeout(function () { tocarTonoPiezo(1046.50, 110, 0.05); }, 60);
@@ -390,21 +402,16 @@
         }
       });
 
-      // =========================================================
-      // ESTADO DE LA ESCENA NAVIDEÑA
-      // =========================================================
       let frameCount = 0;
       let lucesEncendidas = false;
       let celebracionTimer = 0;
       let mensajeActivo = null;
       let mensajeTimer = 0;
 
-      // Velocidades diferenciadas: personas ágiles al decorar, Koda pausado al repartir
       const VELOCIDAD_PERSONA = 1.45;
       const VELOCIDAD_MASCOTA = 0.68;
       const VELOCIDAD_MASCOTA_RAPIDA = 2.35;
 
-      // Luciérnagas / destellos suaves de noche de verano
       const luciernagas = [];
       for (let i = 0; i < 26; i++) {
         luciernagas.push({
@@ -417,7 +424,6 @@
         });
       }
 
-      // Cielo estrellado con estrellas de distintos brillos
       const estrellasCielo = [
         [18, 12, true], [34, 24, false], [52, 10, true], [70, 29, false],
         [88, 15, true], [104, 22, false], [136, 19, false], [152, 11, true],
@@ -428,14 +434,12 @@
         [40, 84, false], [200, 82, false]
       ];
 
-      // Nubes suaves en estilo 8 bits desplazándose lentamente
       const nubes = [
         { x: 26, y: 26, w: 30, vx: 0.035 },
         { x: 146, y: 18, w: 36, vx: 0.025 },
         { x: 182, y: 48, w: 26, vx: 0.03 }
       ];
 
-      // Estrella fugaz periódica
       const estrellaFugaz = {
         activa: false,
         x: 0,
@@ -446,19 +450,11 @@
         timerEspera: 75
       };
 
-      // Adornos colocados en el árbol
       const adornosColocados = [];
-
-      // Destellos al decorar o abrir regalos
       const destellos = [];
-
-      // Deseos flotantes sobre el regalo abierto
       const deseosFlotantes = [];
-
-      // Corazones flotantes al tocar a Koda
       const corazonesMascotas = [];
 
-      // Interruptor 8-bit al costado del árbol, más arriba
       const interruptor = {
         x: 152,
         y: 76,
@@ -466,17 +462,14 @@
         h: 22
       };
 
-      // Parrilla 8-bit interactiva al costado del patio
       const parrilla = {
         x: 210,
         y: 158,
         abierta: false
       };
 
-      // Partículas de humo de la carne asada
       const humoParrilla = [];
 
-      // Rocas y flores silvestres decorativas repartidas en el sector de pasto
       const rocasDecorativas = [
         { x: 16, y: 222, tipo: 'grande' },
         { x: 96, y: 224, tipo: 'pequena' },
@@ -498,7 +491,6 @@
         { x: 216, y: 248, color: '#ffffff', centro: '#facc15' }
       ];
 
-      // Pastos grandes interactivos que se cortan al tocarlos y vuelven a crecer
       const pastosGrandes = [
         {
           x: 62,
@@ -518,7 +510,6 @@
         }
       ];
 
-      // Papá de Samu y Mamá de Samu juntos a la izquierda; los 4 hermanos agrupados aparte al frente
       const familia = [
         {
           id: 'papa_samu',
@@ -544,8 +535,9 @@
           estado: 'idle',
           parpadeo: 0,
           nextBlink: 70,
-          deseoIcono: 'trebol',
-          deseoLineas: ['PAPA DE SAMU:', 'SALUD, ABUNDANCIA Y PROSPERIDAD!']
+          deseoIcono: 'corona',
+          deseoColores: ['#facc15', '#ef4444', '#ffffff'],
+          deseoLineas: ['PAPA DE SAMU:', 'SALUD DE HIERRO, BUENOS ASADOS', 'Y MUCHA PROSPERIDAD!']
         },
         {
           id: 'mama_samu',
@@ -572,7 +564,8 @@
           parpadeo: 0,
           nextBlink: 110,
           deseoIcono: 'corazon',
-          deseoLineas: ['MAMA DE SAMU:', 'SALUD, ABUNDANCIA Y PROSPERIDAD!']
+          deseoColores: ['#f472b6', '#fb7185', '#fef08a'],
+          deseoLineas: ['MAMA DE SAMU:', 'AMOR INFINITO, ALEGRIA,', 'BIENESTAR Y BENDICIONES!']
         },
         {
           id: 'bren',
@@ -599,7 +592,8 @@
           parpadeo: 0,
           nextBlink: 95,
           deseoIcono: 'estrella',
-          deseoLineas: ['BREN:', 'SALUD, FELICIDAD, VIAJES,', 'EXITOS Y PROSPERIDAD!']
+          deseoColores: ['#38bdf8', '#fde047', '#ffffff'],
+          deseoLineas: ['BREN:', 'SUENOS CUMPLIDOS, AVENTURAS,', 'BRILLO Y MUCHA FELICIDAD!']
         },
         {
           id: 'leo',
@@ -626,7 +620,8 @@
           parpadeo: 0,
           nextBlink: 130,
           deseoIcono: 'concierto',
-          deseoLineas: ['LEO:', 'SALUD, FELICIDAD, CONCIERTOS,', 'EXITOS Y PROSPERIDAD!']
+          deseoColores: ['#f97316', '#38bdf8', '#fde047'],
+          deseoLineas: ['LEO:', 'VIAJES INOLVIDABLES, GRANDES', 'CONCIERTOS Y MUCHOS EXITOS!']
         },
         {
           id: 'migue',
@@ -652,8 +647,9 @@
           estado: 'idle',
           parpadeo: 0,
           nextBlink: 85,
-          deseoIcono: 'concierto',
-          deseoLineas: ['MIGUE:', 'SALUD, FELICIDAD, CONCIERTOS,', 'EXITOS Y PROSPERIDAD!']
+          deseoIcono: 'avion',
+          deseoColores: ['#4ade80', '#38bdf8', '#ffffff'],
+          deseoLineas: ['MIGUE:', 'NUEVOS DESTINOS, VIAJES EPICOS,', 'BUENA VIBRA Y PROSPERIDAD!']
         },
         {
           id: 'samu',
@@ -680,11 +676,11 @@
           parpadeo: 0,
           nextBlink: 120,
           deseoIcono: 'gta6',
-          deseoLineas: ['SAMU:', 'SALUD, ABUNDANCIA, TRANQUILIDAD', 'Y PROSPERIDAD! (GTA 6 SI SE PUEDE)']
+          deseoColores: ['#c084fc', '#4ade80', '#fde047'],
+          deseoLineas: ['SAMU:', 'TRANQUILIDAD, ABUNDANCIA', 'Y QUE POR FIN SALGA GTA 6!']
         }
       ];
 
-      // Regalos sin borde negro (se generan bajo el árbol al encender el interruptor)
       const coloresRegalos = [
         { caja: '#ef4444', tapa: '#dc2626', cinta: '#fde047' },
         { caja: '#ec4899', tapa: '#db2777', cinta: '#fef08a' },
@@ -712,7 +708,6 @@
         };
       });
 
-      // Única mascota: Koda, pastor alemán negro con patas marrón claro y collar verde
       const mascotas = [
         {
           id: 'koda',
@@ -833,9 +828,6 @@
 
       btnReiniciar.addEventListener('click', reiniciarEscena);
 
-      // =========================================================
-      // DIBUJO DE ESCENARIO, PERSONAJES Y ELEMENTOS 8-BIT
-      // =========================================================
       function dibujarNube8Bit(cx, cy, ancho) {
         const x = Math.round(cx);
         const y = Math.round(cy);
@@ -843,7 +835,6 @@
         const colLuz = 'rgba(59, 98, 168, 0.65)';
         const colSombra = 'rgba(15, 29, 64, 0.75)';
 
-        // Cuerpo escalonado de nube pixel-art
         pxRect(x + 4, y, ancho - 8, 2, colLuz);
         pxRect(x + 2, y + 2, ancho - 4, 3, colBase);
         pxRect(x, y + 5, ancho, 3, colBase);
@@ -855,7 +846,6 @@
         const hx = Math.round(estrellaFugaz.x);
         const hy = Math.round(estrellaFugaz.y);
 
-        // Estela luminosa en 8 bits
         for (let t = 1; t <= 12; t++) {
           const tx = Math.round(estrellaFugaz.x - estrellaFugaz.vx * t * 1.15);
           const ty = Math.round(estrellaFugaz.y - estrellaFugaz.vy * t * 1.15);
@@ -868,7 +858,6 @@
           }
         }
 
-        // Núcleo brillante de la estrella fugaz
         pxRect(hx, hy, 2, 2, '#ffffff');
         pxRect(hx - 1, hy, 1, 1, '#fef08a');
         pxRect(hx, hy - 1, 1, 1, '#fef08a');
@@ -879,12 +868,10 @@
         const w = 76;
         const baseY = 136;
 
-        // Chimenea clásica de ladrillo con remate de piedra
         pxRect(x + 11, 50, 7, 13, '#7f1d1d');
         pxRect(x + 12, 51, 2, 11, '#991b1b');
         pxRect(x + 10, 49, 9, 2, '#cbd5e1');
 
-        // Techo clásico a dos aguas (y = 56 a 76)
         for (let r = 0; r < 20; r++) {
           const inset = Math.floor((19 - r) * 0.65);
           const rx = x - 2 + inset;
@@ -894,11 +881,9 @@
           pxRect(rx, 56 + r, 2, 1, '#b91c1c');
           pxRect(rx + rw - 2, 56 + r, 2, 1, '#450a0a');
         }
-        // Cornisa / alero del techo
         pxRect(x - 3, 75, w + 6, 2, '#e2e8f0');
         pxRect(x - 3, 77, w + 6, 1, '#64748b');
 
-        // Frontón triangular central (ático clásico)
         const gx = x + Math.floor(w / 2);
         for (let gr = 0; gr < 14; gr++) {
           const gw = gr * 2 + 2;
@@ -906,13 +891,11 @@
           pxRect(gx - Math.floor(gw / 2), 61 + gr, 1, 1, '#cbd5e1');
           pxRect(gx + Math.floor(gw / 2) - 1, 61 + gr, 1, 1, '#cbd5e1');
         }
-        // Ventanita del ático
         pxRect(gx - 3, 67, 6, 6, '#475569');
         pxRect(gx - 2, 68, 4, 4, '#fde047');
         pxRect(gx, 68, 1, 4, '#78350f');
         pxRect(gx - 2, 70, 4, 1, '#78350f');
 
-        // Segundo piso (y = 78 a 105)
         pxRect(x, 78, w, 27, '#f5f5dc');
         pxRect(x, 78, 2, 27, '#e7e5e4');
         pxRect(x + w - 2, 78, 2, 27, '#d6d3d1');
@@ -920,28 +903,21 @@
           pxRect(x + 2, sy, w - 4, 1, '#e7e5e4');
         }
 
-        // Tres ventanas clásicas del segundo piso con contraventanas y luz cálida
         const ventanasPiso2 = [x + 9, x + 33, x + 57];
         ventanasPiso2.forEach(function (vx) {
-          // Contraventanas laterales
           pxRect(vx - 2, 83, 2, 14, '#1e3a8a');
           pxRect(vx + 10, 83, 2, 14, '#1e3a8a');
-          // Marco blanco y cristal iluminado
           pxRect(vx, 82, 10, 16, '#ffffff');
           pxRect(vx + 1, 83, 8, 14, lucesEncendidas ? '#fef08a' : '#fde047');
           pxRect(vx + 1, 83, 8, 4, '#f59e0b');
-          // Cruceta de ventana
           pxRect(vx + 4, 83, 1, 14, '#ffffff');
           pxRect(vx + 1, 90, 8, 1, '#ffffff');
-          // Alféizar
           pxRect(vx - 1, 98, 12, 1, '#94a3b8');
         });
 
-        // Moldura divisoria entre el segundo y primer piso (y = 105 a 107)
         pxRect(x - 1, 105, w + 2, 2, '#cbd5e1');
         pxRect(x - 1, 107, w + 2, 1, '#64748b');
 
-        // Primer piso (y = 108 a 136)
         pxRect(x, 108, w, baseY - 108, '#f5f5dc');
         pxRect(x, 108, 2, baseY - 108, '#e7e5e4');
         pxRect(x + w - 2, 108, 2, baseY - 108, '#d6d3d1');
@@ -949,11 +925,9 @@
           pxRect(x + 2, sy, w - 4, 1, '#e7e5e4');
         }
 
-        // Base de piedra de la casa
         pxRect(x - 1, baseY - 4, w + 2, 4, '#64748b');
         pxRect(x - 1, baseY - 4, w + 2, 1, '#94a3b8');
 
-        // Ventanas clásicas del primer piso (izquierda y derecha de la puerta)
         const ventanasPiso1 = [x + 10, x + 54];
         ventanasPiso1.forEach(function (vx) {
           pxRect(vx - 2, 113, 2, 13, '#1e3a8a');
@@ -966,45 +940,35 @@
           pxRect(vx - 1, 127, 14, 1, '#94a3b8');
         });
 
-        // Puerta principal clásica en el centro con tejadillo y farolitos
         const dx = x + 33;
-        // Tejadillo de entrada
         pxRect(dx - 3, 111, 16, 2, '#7f1d1d');
         pxRect(dx - 2, 113, 14, 1, '#cbd5e1');
-        // Marco y puerta de madera
         pxRect(dx, 114, 10, baseY - 114, '#ffffff');
         pxRect(dx + 1, 115, 8, baseY - 115, '#78350f');
         pxRect(dx + 2, 117, 6, 4, '#fde047');
         pxRect(dx + 7, 125, 1, 1, '#facc15');
-        // Farolitos cálidos a los lados de la puerta
         pxRect(dx - 2, 117, 1, 2, '#fde047');
         pxRect(dx + 11, 117, 1, 2, '#fde047');
       }
 
       function dibujarAuto8Bit(x, baseY, paleta) {
-        // Cabina / techo del auto (12px ancho, 4px alto)
         pxRect(x + 4, baseY - 11, 12, 4, paleta.cuerpo);
         pxRect(x + 5, baseY - 11, 10, 1, paleta.brillo);
 
-        // Ventanillas delantera y trasera
         pxRect(x + 5, baseY - 10, 4, 3, '#0f172a');
         pxRect(x + 11, baseY - 10, 4, 3, '#0f172a');
         pxRect(x + 6, baseY - 10, 2, 1, '#7dd3fc');
         pxRect(x + 12, baseY - 10, 2, 1, '#7dd3fc');
 
-        // Carrocería principal (20px ancho, 5px alto)
         pxRect(x, baseY - 7, 20, 5, paleta.cuerpo);
         pxRect(x + 1, baseY - 7, 18, 1, paleta.brillo);
         pxRect(x, baseY - 3, 20, 1, paleta.sombra);
 
-        // Detalle lateral y manija
         pxRect(x + 6, baseY - 5, 8, 1, paleta.brillo);
 
-        // Faro delantero y luz trasera
         pxRect(x, baseY - 6, 1, 2, '#fef08a');
         pxRect(x + 19, baseY - 6, 1, 2, '#ef4444');
 
-        // Ruedas con rines plateados
         pxRect(x + 3, baseY - 3, 4, 3, '#09090b');
         pxRect(x + 13, baseY - 3, 4, 3, '#09090b');
         pxRect(x + 4, baseY - 2, 2, 2, '#e2e8f0');
@@ -1014,21 +978,18 @@
       function dibujarAutosEstacionados() {
         const baseY = 136;
 
-        // 1. Auto gris estacionado
         dibujarAuto8Bit(162, baseY, {
           cuerpo: '#94a3b8',
           brillo: '#cbd5e1',
           sombra: '#475569'
         });
 
-        // 2. Auto azul oscuro estacionado
         dibujarAuto8Bit(184, baseY, {
           cuerpo: '#1e3a8a',
           brillo: '#3b82f6',
           sombra: '#172554'
         });
 
-        // 3. Auto negro estacionado
         dibujarAuto8Bit(206, baseY, {
           cuerpo: '#18181b',
           brillo: '#52525b',
@@ -1040,7 +1001,6 @@
         const sx = canvas.width / VW;
         const sy = canvas.height / VH;
 
-        // Cielo nocturno estrellado degradado
         const grad = ctx.createLinearGradient(0, 0, 0, 145 * sy);
         grad.addColorStop(0, '#04091a');
         grad.addColorStop(0.55, '#0b1c40');
@@ -1048,7 +1008,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, Math.ceil(145 * sy));
 
-        // Estrellas titilantes
         estrellasCielo.forEach(function (st, idx) {
           const fase = (Math.floor(frameCount / 20) + idx) % 4;
           if (st[2]) {
@@ -1063,36 +1022,29 @@
           }
         });
 
-        // Estrella fugaz cruzando el cielo
         dibujarEstrellaFugaz();
 
-        // Nubes suaves en el cielo nocturno
         nubes.forEach(function (n) {
           dibujarNube8Bit(n.x, n.y, n.w);
         });
 
-        // Colinas de pasto al fondo
         for (let x = 0; x < VW; x++) {
           const hColina = Math.round(118 + Math.sin(x * 0.032) * 7 + Math.cos(x * 0.075) * 3);
           pxRect(x, hColina, 1, 138 - hColina, '#14532d');
           pxRect(x, hColina, 1, 2, '#166534');
         }
 
-        // Casita clásica de dos pisos y tres autos estacionados al fondo
         dibujarCasaClasicaDosPisos();
         dibujarAutosEstacionados();
 
-        // Piso liso sin líneas en color gris donde están las personas (y = 136 a 208)
         const inicioPisoY = 136;
         const inicioPastoY = 208;
         pxRect(0, inicioPisoY, VW, inicioPastoY - inicioPisoY, '#9ca3af');
 
-        // El resto es pasto verde en estilo 8 bits (y = 208 hasta VH)
         pxRect(0, inicioPastoY, VW, VH - inicioPastoY, '#166534');
         pxRect(0, inicioPastoY, VW, 1, '#15803d');
         pxRect(0, inicioPastoY + 1, VW, 1, '#22c55e');
 
-        // Briznas y textura clásica de pasto repartidas por el césped inferior
         for (let row = inicioPastoY + 5; row < VH; row += 8) {
           const offset = ((row - inicioPastoY) % 16 < 8) ? 8 : 19;
           for (let col = offset; col < VW - 8; col += 22) {
@@ -1102,7 +1054,6 @@
           }
         }
 
-        // Algunas rocas en estilo 8 bits repartidas por el césped
         rocasDecorativas.forEach(function (r) {
           const rx = r.x;
           const ry = r.y;
@@ -1113,7 +1064,6 @@
             pxRect(rx - 3, ry - 4, 4, 1, '#cbd5e1');
             pxRect(rx - 4, ry - 1, 9, 1, '#334155');
             pxRect(rx + 2, ry - 3, 3, 2, '#475569');
-            // Briznas abrazando la base de la roca
             pxRect(rx - 5, ry - 1, 1, 2, '#22c55e');
             pxRect(rx + 4, ry - 1, 1, 2, '#4ade80');
           } else if (r.tipo === 'mediana') {
@@ -1130,16 +1080,13 @@
           }
         });
 
-        // Algunas flores silvestres en estilo 8 bits repartidas por el césped
         floresDecorativas.forEach(function (f, idx) {
           const fx = f.x;
           const fy = f.y;
           const vaiven = Math.round(Math.sin(frameCount * 0.06 + idx * 1.3) * 0.6);
-          // Tallito y hojitas verdes
           pxRect(fx, fy - 2, 1, 3, '#22c55e');
           pxRect(fx - 1, fy - 1, 1, 1, '#4ade80');
           pxRect(fx + 1, fy - 1, 1, 1, '#15803d');
-          // Pétalos y centro brillante
           const pxFlor = fx + vaiven;
           pxRect(pxFlor - 1, fy - 4, 1, 1, f.color);
           pxRect(pxFlor + 1, fy - 4, 1, 1, f.color);
@@ -1148,7 +1095,6 @@
           pxRect(pxFlor, fy - 3, 1, 1, f.centro);
         });
 
-        // Lucecitas navideñas colgando a los costados izquierdo y derecho
         const coloresBombillas = [
           { hex: '#ef4444', rgb: '239, 68, 68' },
           { hex: '#facc15', rgb: '250, 204, 21' },
@@ -1168,7 +1114,6 @@
               const bombilla = coloresBombillas[idx];
               const pulso = 0.72 + 0.28 * Math.sin(frameCount * 0.14 + idx * 1.4 + side * 1.7);
 
-              // Aura luminosa radial alrededor de cada bombilla encendida
               const auraCx = (bx + 1) * sx;
               const auraCy = (ly + 0.5) * sy;
               const auraR = (7.5 + pulso * 2.5) * Math.min(sx, sy);
@@ -1181,7 +1126,6 @@
               ctx.arc(auraCx, auraCy, auraR, 0, Math.PI * 2);
               ctx.fill();
 
-              // Halo 8-bit y bombilla brillante con centro blanco
               pxRect(bx - 1, ly - 2, 4, 5, 'rgba(' + bombilla.rgb + ', 0.35)');
               pxRect(bx - 2, ly, 6, 1, 'rgba(' + bombilla.rgb + ', 0.45)');
               pxRect(bx, ly - 3, 2, 7, 'rgba(' + bombilla.rgb + ', 0.35)');
@@ -1190,7 +1134,6 @@
                 pxRect(bx, ly, 1, 1, '#ffffff');
               }
             } else {
-              // Bombillas apagadas antes de accionar el interruptor
               pxRect(bx, ly - 1, 2, 3, '#334155');
               pxRect(bx, ly - 1, 1, 1, '#475569');
             }
@@ -1201,14 +1144,11 @@
       function dibujarArbolNavidad() {
         const cx = 120;
 
-        // Sombra bajo el árbol
         pxRect(cx - 22, 148, 44, 3, 'rgba(15, 23, 42, 0.25)');
 
-        // Tronco
         pxRect(cx - 5, 134, 10, 15, '#5c3317');
         pxRect(cx - 3, 134, 3, 15, '#784212');
 
-        // Capas del pino en 8 bits
         const capas = [
           { yTop: 58, h: 18, wTop: 4, wBot: 22 },
           { yTop: 72, h: 22, wTop: 10, wBot: 36 },
@@ -1227,7 +1167,6 @@
           }
         });
 
-        // Guirnalda luminosa en el árbol cuando se enciende el interruptor
         const puntosLuzArbol = [
           [117, 68], [123, 71],
           [111, 82], [118, 85], [126, 83],
@@ -1249,7 +1188,6 @@
           }
         });
 
-        // Adornos colocados por la familia (incluyendo la estrella de Mamá de Samu en la cima)
         adornosColocados.forEach(function (ad) {
           if (ad.esEstrella) {
             dibujarEstrella8Bit(ad.x, ad.y, lucesEncendidas);
@@ -1277,20 +1215,16 @@
         const paso = caminando ? Math.round(Math.sin(frameCount * 0.35) * 1) : 0;
         const bob = caminando ? Math.abs(paso) : 0;
 
-        // Sombra fija en el suelo
         pxRect(x - 5, groundY, 10, 1, 'rgba(15, 23, 42, 0.28)');
 
-        // Zapatos y piernas
         pxRect(x - 3, y - 5 + (paso > 0 ? -1 : 0), 2, 5, p.pantalonColor);
         pxRect(x + 1, y - 5 + (paso < 0 ? -1 : 0), 2, 5, p.pantalonColor);
         pxRect(x - 4, y - 1, 3, 1, '#0f172a');
         pxRect(x + 1, y - 1, 3, 1, '#0f172a');
 
-        // Torso / suéter navideño
         pxRect(x - 4, y - 12 - bob, 8, 7, p.ropaColor);
         pxRect(x - 2, y - 10 - bob, 4, 1, '#fef08a');
 
-        // Brazos (se levantan de alegría al saltar)
         if (salto > 1) {
           pxRect(x - 6, y - 14 - bob, 2, 4, p.ropaColor);
           pxRect(x + 4, y - 14 - bob, 2, 4, p.ropaColor);
@@ -1303,7 +1237,6 @@
           pxRect(x + 4, y - 7 - bob, 2, 2, '#fed7aa');
         }
 
-        // Adorno o estrella en mano si va caminando a decorar
         if (!p.decorado && (p.estado === 'yendo' || p.estado === 'decorando')) {
           if (p.esEstrella) {
             dibujarEstrella8Bit(x + 6, y - 10 - bob, true);
@@ -1313,11 +1246,9 @@
           }
         }
 
-        // Cabeza
         const headY = y - 20 - bob;
         pxRect(x - 4, headY, 8, 8, '#fed7aa');
 
-        // Cabello según cada integrante (sin tapar los 2 ojos)
         if (p.peloLargo) {
           pxRect(x - 5, headY - 1, 10, 3, p.peloColor);
           pxRect(x - 5, headY + 2, 1, 8, p.peloColor);
@@ -1331,7 +1262,6 @@
           pxRect(x + 4, headY + 1, 1, 3, p.peloColor);
         }
 
-        // Dos ojitos negros con un micro-píxel de brillo + parpadeo natural
         const ojoY = headY + 3;
         if (p.parpadeo > 0) {
           pxRect(x - 3, ojoY + 1, 2, 1, '#09090b');
@@ -1339,12 +1269,10 @@
         } else {
           pxRect(x - 3, ojoY, 2, 2, '#09090b');
           pxRect(x + 1, ojoY, 2, 2, '#09090b');
-          // Destello diminuto en cada ojito
           pxRect(x - 2.75, ojoY + 0.25, 0.5, 0.5, '#ffffff');
           pxRect(x + 1.25, ojoY + 0.25, 0.5, 0.5, '#ffffff');
         }
 
-        // Barba para Papá de Samu
         if (p.barba) {
           pxRect(x - 4, headY + 5, 8, 3, p.peloColor);
           pxRect(x - 3, headY + 8, 6, 1, p.peloColor);
@@ -1353,7 +1281,6 @@
           pxRect(x - 1, headY + 6, 2, 1, '#e11d48');
         }
 
-        // Flechita amarilla animada sobre cada muñequito pendiente de decorar
         if (!p.decorado && p.estado === 'idle') {
           const bounce = Math.round(Math.sin(frameCount * 0.16 + idx) * 1.5);
           const ay = headY - 7 + bounce;
@@ -1362,7 +1289,6 @@
           pxRect(x, ay + 2, 1, 1, '#fde047');
         }
 
-        // Nombre compacto debajo de cada integrante (soporta 1 o 2 líneas)
         if (Array.isArray(p.nombre)) {
           drawPixelTextCentered(p.nombre[0], p.homeX, p.homeY + 3, '#ffffff', '#0f172a');
           drawPixelTextCentered(p.nombre[1], p.homeX, p.homeY + 9, '#ffffff', '#0f172a');
@@ -1389,16 +1315,12 @@
           pxRect(rx, y + dy, w, h, color);
         }
 
-        // Sombra en el pasto acorde al tamaño grande de Koda
         pxRect(x - 8, Math.round(m.y), 16, 1, 'rgba(5, 46, 22, 0.45)');
 
-        // Koda: Pastor Alemán grande (llega hasta el cuello de cada persona)
-        // Cola negra con punta marrón claro
         mRect(-9, -8 - bob, 2, 3, '#18181b');
         mRect(-10, -10 - bob, 2, 3, '#18181b');
         mRect(-11, -11 - bob, 1, 2, '#d97706');
 
-        // Patas marrón claro fuertes
         mRect(-6, -4, 2, 4, '#b45309');
         mRect(-5, -4, 2, 4, '#d97706');
         mRect(-6, -1, 3, 1, '#f59e0b');
@@ -1406,42 +1328,34 @@
         mRect(3, -4, 2, 4, '#d97706');
         mRect(3, -1, 3, 1, '#f59e0b');
 
-        // Cuerpo robusto: lomo negro y pecho marrón claro
         mRect(-7, -9 - bob, 12, 5, '#18181b');
         mRect(-6, -9 - bob, 8, 1, '#27272a');
         mRect(2, -8 - bob, 4, 4, '#d97706');
         mRect(-5, -5 - bob, 9, 1, '#b45309');
 
-        // Collar verde con plaquita dorada
         mRect(2, -9 - bob, 5, 1, '#22c55e');
         mRect(6, -8 - bob, 1, 1, '#facc15');
 
-        // Cabeza de pastor alemán (hasta el cuello de las personas)
         mRect(1, -14 - bob, 6, 6, '#d97706');
         mRect(1, -14 - bob, 4, 1, '#b45309');
-        // Hocico y máscara negra característica
         mRect(5, -12 - bob, 4, 3, '#18181b');
         mRect(8, -12 - bob, 1, 1, '#09090b');
         mRect(5, -10 - bob, 3, 1, '#09090b');
 
-        // Orejas puntiagudas grandes
         mRect(1, -17 - bob, 2, 3, '#18181b');
         mRect(4, -17 - bob, 2, 3, '#18181b');
         mRect(4, -16 - bob, 1, 2, '#b45309');
 
-        // Ojito expresivo (con ceño fruncido si está enojado por el pasto)
         mRect(4, -13 - bob, 1, 1, '#ffffff');
         mRect(5, -13 - bob, 1, 1, '#09090b');
         if (m.estado === 'enojado_pasto') {
           mRect(4, -14 - bob, 2, 1, '#ef4444');
         }
 
-        // Mini gorrito navideño entre las orejas
         mRect(2, -17 - bob, 3, 1, '#ffffff');
         mRect(2, -19 - bob, 2, 2, '#dc2626');
         mRect(1, -19 - bob, 1, 1, '#ffffff');
 
-        // Símbolo de enojo en 8 bits cuando salta reclamando por el pasto
         if (m.estado === 'enojado_pasto') {
           const ex = x + (dir === 1 ? 8 : -11);
           const ey = y - 23;
@@ -1452,33 +1366,25 @@
           pxRect(ex + 1, ey + 2, 1, 1, '#fde047');
         }
 
-        // Nombre compacto debajo (KODA) nítido sobre el pasto
         drawPixelTextCentered(m.nombre, m.homeX, m.homeY + 4, '#ffffff', '#052e16');
       }
 
-      // Regalo en 8 bits SIN BORDE NEGRO
       function dibujarRegalo8Bit(r) {
         if (r.estado === 'oculto') return;
         const salto = (r.estado === 'entregado') ? obtenerSaltoPersona(r.personaIdx) : 0;
         const x = Math.round(r.x);
         const y = Math.round(r.y) - salto;
 
-        // Caja principal (7x5 sin contorno negro)
         pxRect(x - 3, y - 5, 7, 5, r.colores.caja);
-        // Cinta vertical
         pxRect(x, y - 5, 1, 5, r.colores.cinta);
 
         if (r.abierto) {
-          // Tapa abierta levantada a un costado
           pxRect(x - 5, y - 8, 5, 2, r.colores.tapa);
           pxRect(x - 3, y - 9, 2, 1, r.colores.cinta);
-          // Interior iluminado
           pxRect(x - 2, y - 5, 5, 1, '#fef9c3');
         } else {
-          // Tapa cerrada (9x2 sin borde negro)
           pxRect(x - 4, y - 7, 9, 2, r.colores.tapa);
           pxRect(x, y - 7, 1, 2, r.colores.cinta);
-          // Moño
           pxRect(x - 1, y - 8, 3, 1, r.colores.cinta);
         }
       }
@@ -1486,16 +1392,18 @@
       function dibujarIconoDeseo8Bit(tipo, cx, cy) {
         const x = Math.round(cx);
         const y = Math.round(cy);
-        if (tipo === 'trebol') {
-          // Trébol de salud, abundancia y prosperidad
-          pxRect(x - 1, y - 4, 3, 2, '#22c55e');
-          pxRect(x - 4, y - 2, 3, 3, '#16a34a');
-          pxRect(x + 2, y - 2, 3, 3, '#16a34a');
-          pxRect(x - 1, y, 3, 2, '#22c55e');
-          pxRect(x, y - 2, 1, 6, '#15803d');
-          pxRect(x - 1, y - 3, 1, 1, '#bbf7d0');
+        if (tipo === 'corona') {
+          pxRect(x - 4, y + 1, 9, 2, '#f59e0b');
+          pxRect(x - 4, y - 2, 1, 3, '#facc15');
+          pxRect(x - 2, y - 1, 1, 2, '#facc15');
+          pxRect(x, y - 3, 1, 4, '#facc15');
+          pxRect(x + 2, y - 1, 1, 2, '#facc15');
+          pxRect(x + 4, y - 2, 1, 3, '#facc15');
+          pxRect(x - 3, y, 7, 1, '#fde047');
+          pxRect(x, y + 1, 1, 1, '#ef4444');
+          pxRect(x - 3, y + 1, 1, 1, '#38bdf8');
+          pxRect(x + 3, y + 1, 1, 1, '#38bdf8');
         } else if (tipo === 'corazon') {
-          // Corazón rojo brillante
           pxRect(x - 3, y - 3, 2, 1, '#ef4444');
           pxRect(x + 1, y - 3, 2, 1, '#ef4444');
           pxRect(x - 4, y - 2, 8, 2, '#ef4444');
@@ -1504,17 +1412,21 @@
           pxRect(x - 1, y + 2, 2, 1, '#ef4444');
           pxRect(x - 3, y - 2, 1, 1, '#ffffff');
         } else if (tipo === 'estrella') {
-          // Estrella dorada de felicidad y éxitos
           dibujarEstrella8Bit(x, y, true);
         } else if (tipo === 'concierto') {
-          // Nota musical doble de conciertos y alegría
           pxRect(x - 2, y - 4, 5, 1, '#38bdf8');
           pxRect(x - 2, y - 3, 1, 5, '#38bdf8');
           pxRect(x + 2, y - 3, 1, 5, '#38bdf8');
           pxRect(x - 4, y + 1, 3, 2, '#facc15');
           pxRect(x, y + 1, 3, 2, '#facc15');
+        } else if (tipo === 'avion') {
+          pxRect(x - 4, y, 9, 2, '#f8fafc');
+          pxRect(x + 4, y, 2, 1, '#38bdf8');
+          pxRect(x - 1, y - 3, 2, 7, '#cbd5e1');
+          pxRect(x, y - 2, 1, 5, '#ffffff');
+          pxRect(x - 4, y - 2, 2, 2, '#ef4444');
+          pxRect(x - 6, y + 1, 2, 1, '#bae6fd');
         } else if (tipo === 'gta6') {
-          // Control gamer / GTA 6
           pxRect(x - 4, y - 2, 9, 4, '#1e293b');
           pxRect(x - 5, y, 2, 3, '#1e293b');
           pxRect(x + 4, y, 2, 3, '#1e293b');
@@ -1546,13 +1458,11 @@
         const h = interruptor.h;
         const cx = x + Math.floor(w / 2);
 
-        // Poste hasta el suelo y caja del interruptor al costado del árbol
         pxRect(x + 5, y + h, 4, 40, '#475569');
         pxRect(x + 3, y + h + 39, 8, 2, '#334155');
         pxRect(x, y, w, h, '#1e293b');
         pxRect(x + 1, y + 1, w - 2, h - 2, lucesEncendidas ? '#14532d' : '#334155');
 
-        // Palanca ON / OFF
         if (lucesEncendidas) {
           pxRect(x + 3, y + 3, w - 6, 8, '#4ade80');
           pxRect(x + 4, y + 4, w - 8, 2, '#bbf7d0');
@@ -1560,7 +1470,6 @@
         } else {
           pxRect(x + 3, y + 11, w - 6, 8, '#f87171');
           pxRect(x + 4, y + 12, w - 8, 2, '#fecaca');
-          // Flechita parpadeante encima de la etiqueta PRENDER ARBOLITO
           const bounce = Math.round(Math.sin(frameCount * 0.16) * 1.5);
           pxRect(cx - 2, y - 25 + bounce, 5, 1, '#fde047');
           pxRect(cx - 1, y - 24 + bounce, 3, 1, '#fde047');
@@ -1588,50 +1497,41 @@
         const x = parrilla.x;
         const y = parrilla.y;
 
-        // Sombra sobre el pasto
         pxRect(x - 10, y, 20, 2, 'rgba(5, 46, 22, 0.45)');
 
-        // Patas metálicas de la parrilla
         pxRect(x - 8, y - 6, 2, 6, '#1e293b');
         pxRect(x + 6, y - 6, 2, 6, '#1e293b');
         pxRect(x - 4, y - 5, 1, 5, '#334155');
         pxRect(x + 3, y - 5, 1, 5, '#334155');
         pxRect(x - 7, y - 3, 14, 1, '#475569');
 
-        // Cuerpo / brasero inferior
         pxRect(x - 9, y - 12, 18, 6, '#18181b');
         pxRect(x - 8, y - 11, 16, 4, '#27272a');
         pxRect(x - 11, y - 11, 2, 2, '#94a3b8');
         pxRect(x + 9, y - 11, 2, 2, '#94a3b8');
 
         if (parrilla.abierta) {
-          // Tapa abierta inclinada hacia atrás
           pxRect(x + 6, y - 21, 5, 9, '#27272a');
           pxRect(x + 7, y - 20, 3, 7, '#3f3f46');
           pxRect(x + 11, y - 18, 1, 3, '#cbd5e1');
 
-          // Brasas encendidas en el fondo
           const brasaPulse = Math.floor(frameCount / 10) % 2 === 0;
           pxRect(x - 7, y - 12, 14, 2, '#991b1b');
           pxRect(x - 5, y - 12, 3, 1, brasaPulse ? '#f97316' : '#ef4444');
           pxRect(x + 1, y - 12, 4, 1, brasaPulse ? '#facc15' : '#f97316');
 
-          // Rejilla metálica
           pxRect(x - 9, y - 13, 18, 1, '#94a3b8');
 
-          // Carne asada jugosa con marcas de parrilla
           pxRect(x - 7, y - 15, 8, 2, '#7c2d12');
           pxRect(x - 6, y - 16, 6, 1, '#b45309');
           pxRect(x - 5, y - 15, 1, 2, '#451a03');
           pxRect(x - 2, y - 15, 1, 2, '#451a03');
           pxRect(x - 7, y - 16, 2, 1, '#fef3c7');
 
-          // Chorizos asándose al lado
           pxRect(x + 2, y - 15, 5, 2, '#b91c1c');
           pxRect(x + 3, y - 15, 1, 1, '#fca5a5');
           pxRect(x + 5, y - 15, 1, 1, '#451a03');
         } else {
-          // Tapa cerrada abovedada con manija
           pxRect(x - 9, y - 15, 18, 3, '#27272a');
           pxRect(x - 7, y - 17, 14, 2, '#3f3f46');
           pxRect(x - 6, y - 16, 10, 1, '#52525b');
@@ -1663,13 +1563,10 @@
         const y = pg.y;
         const h = Math.round(pg.alturaActual);
 
-        // Sombra en el césped
         pxRect(x - 9, y, 18, 2, 'rgba(5, 46, 22, 0.45)');
 
-        // Base densa del matojo de pasto
         pxRect(x - 7, y - 2, 14, 2, '#14532d');
 
-        // Briznas largas y frondosas que crecen según alturaActual
         const briznas = [
           { dx: -7, factor: 0.72, col: '#15803d', tip: '#4ade80' },
           { dx: -5, factor: 0.90, col: '#22c55e', tip: '#86efac' },
@@ -1690,12 +1587,10 @@
           if (bh > 4) {
             pxRect(x + b.dx + sway, y - bh - 1, 1, 2, b.tip);
           } else {
-            // Puntas recién cortadas
             pxRect(x + b.dx, y - bh, 2, 1, '#bef264');
           }
         });
 
-        // Pequeñas florecitas silvestres cuando el pasto alcanza su altura completa
         if (h >= pg.alturaMax - 1) {
           pxRect(x - 4, y - h + 2, 2, 2, '#fef08a');
           pxRect(x + 4, y - h + 3, 2, 2, '#ffffff');
@@ -1709,7 +1604,6 @@
         const sy = canvas.height / VH;
         const lineas = mensajeActivo.lineas || [mensajeActivo.texto];
 
-        // Cartel limpio y espaciado en el área inferior
         const boxX = 8;
         const boxY = 207;
         const boxW = VW - 16;
@@ -1753,9 +1647,6 @@
         ctx.restore();
       }
 
-      // =========================================================
-      // ACTUALIZACIÓN DE LÓGICA Y ANIMACIÓN
-      // =========================================================
       function moverHacia(obj, tx, ty, vel) {
         const dx = tx - obj.x;
         const dy = ty - obj.y;
@@ -1773,7 +1664,6 @@
       function actualizarEscena() {
         frameCount++;
 
-        // Nubes moviéndose suavemente
         nubes.forEach(function (n) {
           n.x += n.vx;
           if (n.x > VW + 6) {
@@ -1781,7 +1671,6 @@
           }
         });
 
-        // Estrella fugaz cruzando el cielo cada ciertos segundos
         if (estrellaFugaz.activa) {
           estrellaFugaz.x += estrellaFugaz.vx;
           estrellaFugaz.y += estrellaFugaz.vy;
@@ -1803,7 +1692,6 @@
           }
         }
 
-        // Luciérnagas flotando suavemente sobre el pasto
         luciernagas.forEach(function (l) {
           l.x += l.vx + Math.sin(frameCount * 0.03 + l.fase) * 0.08;
           l.y += l.vy + Math.cos(frameCount * 0.025 + l.fase) * 0.06;
@@ -1813,7 +1701,6 @@
           if (l.x > VW - 12) l.x = 14;
         });
 
-        // Destellos
         for (let i = destellos.length - 1; i >= 0; i--) {
           const d = destellos[i];
           d.x += d.vx;
@@ -1822,7 +1709,6 @@
           if (d.vida <= 0) destellos.splice(i, 1);
         }
 
-        // Deseos flotantes
         for (let i = deseosFlotantes.length - 1; i >= 0; i--) {
           const df = deseosFlotantes[i];
           df.y -= 0.14;
@@ -1830,7 +1716,6 @@
           if (df.vida <= 0) deseosFlotantes.splice(i, 1);
         }
 
-        // Corazones flotantes de Koda
         for (let i = corazonesMascotas.length - 1; i >= 0; i--) {
           const cm = corazonesMascotas[i];
           cm.x += cm.vx + Math.sin((frameCount + cm.fase * 10) * 0.12) * 0.14;
@@ -1839,7 +1724,6 @@
           if (cm.vida <= 0) corazonesMascotas.splice(i, 1);
         }
 
-        // Humo de la parrilla cuando está abierta (y leve hilito si está cerrada)
         if (parrilla.abierta) {
           if (frameCount % 9 === 0) {
             generarHumoParrilla(1);
@@ -1864,12 +1748,10 @@
           if (h.vida <= 0) humoParrilla.splice(i, 1);
         }
 
-        // Saltito alegre de Koda al tocarlo
         mascotas.forEach(function (m) {
           if (m.saltoTimer > 0) m.saltoTimer--;
         });
 
-        // Crecimiento gradual de los pastos grandes tras ser cortados
         pastosGrandes.forEach(function (pg) {
           if (pg.cortado) {
             if (pg.timerRegenerar > 0) {
@@ -1884,7 +1766,6 @@
           }
         });
 
-        // Familia: parpadeo y caminata ágil al decorar el árbol
         familia.forEach(function (p) {
           if (p.parpadeo > 0) {
             p.parpadeo--;
@@ -1918,7 +1799,6 @@
           }
         });
 
-        // Koda repartiendo regalos de forma pausada una vez encendido el interruptor
         if (lucesEncendidas) {
           mascotas.forEach(function (m) {
             if (m.estado === 'idle') {
@@ -1984,7 +1864,6 @@
           });
         }
 
-        // Reacción rápida y enojada de Koda cuando cortan cualquiera de los pastos grandes
         mascotas.forEach(function (m) {
           if (m.estado === 'a_pasto') {
             const objetivo = m.pastoObjetivo || pastosGrandes[0];
@@ -2018,7 +1897,6 @@
           }
         });
 
-        // Celebración con saltos cuando todos reciben sus regalos
         if (todosRecibieronRegalos()) {
           celebracionTimer++;
           if (celebracionTimer === 1) {
@@ -2028,7 +1906,6 @@
           }
         }
 
-        // Temporizador del cartel de deseos
         if (mensajeTimer > 0) {
           mensajeTimer--;
           if (mensajeTimer === 0) {
@@ -2043,30 +1920,24 @@
         dibujarInterruptor8Bit();
         dibujarParrilla8Bit();
 
-        // Dibujar familia
         familia.forEach(function (p, idx) {
           dibujarPersona8Bit(p, idx);
         });
 
-        // Dibujar regalos
         regalos.forEach(function (r) {
           dibujarRegalo8Bit(r);
         });
 
-        // Dibujar pastos grandes interactivos
         pastosGrandes.forEach(function (pg) {
           dibujarPastoGrande8Bit(pg);
         });
 
-        // Dibujar Koda
         mascotas.forEach(function (m) {
           dibujarMascota8Bit(m);
         });
 
-        // Dibujar humo de la carne asada
         dibujarHumoParrilla();
 
-        // Dibujar luciérnagas titilantes
         luciernagas.forEach(function (l, idx) {
           const encendida = (Math.floor(frameCount / 16) + idx) % 3 !== 0;
           if (encendida) {
@@ -2074,35 +1945,27 @@
           }
         });
 
-        // Dibujar deseos flotantes
         deseosFlotantes.forEach(function (df) {
           dibujarIconoDeseo8Bit(df.tipo, df.x, df.y);
         });
 
-        // Dibujar corazones flotantes de Koda
         corazonesMascotas.forEach(function (cm) {
           dibujarCorazonMascota8Bit(cm.x, cm.y, cm.color);
         });
 
-        // Dibujar destellos
         destellos.forEach(function (d) {
           pxRect(Math.round(d.x), Math.round(d.y), 1, 1, d.color);
         });
 
-        // Banner de deseos si hay regalo abierto
         dibujarBannerDeseo();
       }
 
-      // =========================================================
-      // INTERACCIÓN TÁCTIL Y CON CLIC
-      // =========================================================
       function manejarToqueCanvas(clientX, clientY) {
         initAudio();
         const rect = canvas.getBoundingClientRect();
         const vx = ((clientX - rect.left) / rect.width) * VW;
         const vy = ((clientY - rect.top) / rect.height) * VH;
 
-        // 1. Comprobar toque en regalos entregados (solo cuando las luces están encendidas)
         if (lucesEncendidas) {
           for (let i = 0; i < regalos.length; i++) {
             const r = regalos[i];
@@ -2111,8 +1974,8 @@
               if (Math.abs(vx - r.x) <= 13 && Math.abs(vy - (r.y - salto - 4)) <= 13) {
                 r.abierto = true;
                 const p = familia[r.personaIdx];
-                tocarEfecto('regalo');
-                crearDestellos(r.x, r.y - salto - 8, 12);
+                tocarEfecto('regalo_' + p.id);
+                crearDestellos(r.x, r.y - salto - 8, 12, p.deseoColores);
                 deseosFlotantes.push({
                   tipo: p.deseoIcono,
                   x: r.x,
@@ -2127,7 +1990,6 @@
           }
         }
 
-        // 2. Comprobar toque en el interruptor 8-bit una vez decorado el árbol
         if (todosDecoraron() && !lucesEncendidas) {
           if (vx >= interruptor.x - 14 && vx <= interruptor.x + interruptor.w + 14 &&
               vy >= interruptor.y - 26 && vy <= interruptor.y + interruptor.h + 40) {
@@ -2143,7 +2005,6 @@
           }
         }
 
-        // 2b. Comprobar toque en la parrilla para abrirla o cerrarla
         if (Math.abs(vx - parrilla.x) <= 15 && vy >= parrilla.y - 25 && vy <= parrilla.y + 5) {
           parrilla.abierta = !parrilla.abierta;
           if (parrilla.abierta) {
@@ -2156,7 +2017,6 @@
           return;
         }
 
-        // 3. Comprobar toque sobre cada muñequito para que vaya a decorar el arbolito
         for (let i = 0; i < familia.length; i++) {
           const p = familia[i];
           if (!p.decorado && p.estado === 'idle') {
@@ -2168,7 +2028,6 @@
           }
         }
 
-        // 4. Comprobar toque sobre Koda para que salgan corazones
         for (let i = 0; i < mascotas.length; i++) {
           const m = mascotas[i];
           if (Math.abs(vx - m.x) <= 16 && vy >= m.y - 22 && vy <= m.y + 10) {
@@ -2191,7 +2050,6 @@
           }
         }
 
-        // 5. Comprobar toque sobre cualquiera de los pastos grandes para cortarlo y llamar la atención de Koda
         for (let i = 0; i < pastosGrandes.length; i++) {
           const pg = pastosGrandes[i];
           if (Math.abs(vx - pg.x) <= 14 && vy >= pg.y - 18 && vy <= pg.y + 8) {
