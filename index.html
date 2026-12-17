@@ -64,7 +64,7 @@
   </main>
 
   <script>
-    window.onload = function () {
+    function iniciarAplicacion() {
       const canvas = document.getElementById('escenaCanvas');
       const ctx = canvas.getContext('2d');
       const wrapper = document.getElementById('canvasWrapper');
@@ -346,6 +346,12 @@
         } else if (tipo === 'ladrido_enojado') {
           tocarTonoPiezo(330.00, 55, 0.065);
           setTimeout(function () { tocarTonoPiezo(196.00, 75, 0.065); }, 45);
+        } else if (tipo === 'faro_on') {
+          tocarTonoPiezo(660.00, 45, 0.05);
+          setTimeout(function () { tocarTonoPiezo(990.00, 90, 0.045); }, 40);
+        } else if (tipo === 'faro_off') {
+          tocarTonoPiezo(495.00, 45, 0.045);
+          setTimeout(function () { tocarTonoPiezo(330.00, 75, 0.045); }, 40);
         }
       }
 
@@ -468,6 +474,39 @@
         abierta: false
       };
 
+      const autos = [
+        {
+          x: 162,
+          baseY: 136,
+          luz: false,
+          paleta: {
+            cuerpo: '#94a3b8',
+            brillo: '#cbd5e1',
+            sombra: '#475569'
+          }
+        },
+        {
+          x: 184,
+          baseY: 136,
+          luz: false,
+          paleta: {
+            cuerpo: '#1e3a8a',
+            brillo: '#3b82f6',
+            sombra: '#172554'
+          }
+        },
+        {
+          x: 206,
+          baseY: 136,
+          luz: false,
+          paleta: {
+            cuerpo: '#18181b',
+            brillo: '#52525b',
+            sombra: '#09090b'
+          }
+        }
+      ];
+
       const humoParrilla = [];
 
       const rocasDecorativas = [
@@ -585,8 +624,8 @@
           barba: false,
           peloLargo: true,
           flequillo: true,
-          ropaColor: '#f8fafc',
-          pantalonColor: '#475569',
+          ropaColor: '#059669',
+          pantalonColor: '#065f46',
           decorado: false,
           estado: 'idle',
           parpadeo: 0,
@@ -785,6 +824,9 @@
         corazonesMascotas.length = 0;
         humoParrilla.length = 0;
         parrilla.abierta = false;
+        autos.forEach(function (auto) {
+          auto.luz = false;
+        });
         pastosGrandes.forEach(function (pg) {
           pg.alturaActual = pg.alturaMax;
           pg.cortado = false;
@@ -951,7 +993,7 @@
         pxRect(dx + 11, 117, 1, 2, '#fde047');
       }
 
-      function dibujarAuto8Bit(x, baseY, paleta) {
+      function dibujarAuto8Bit(x, baseY, paleta, luzActiva) {
         pxRect(x + 4, baseY - 11, 12, 4, paleta.cuerpo);
         pxRect(x + 5, baseY - 11, 10, 1, paleta.brillo);
 
@@ -966,8 +1008,8 @@
 
         pxRect(x + 6, baseY - 5, 8, 1, paleta.brillo);
 
-        pxRect(x, baseY - 6, 1, 2, '#fef08a');
-        pxRect(x + 19, baseY - 6, 1, 2, '#ef4444');
+        pxRect(x, baseY - 6, 1, 2, luzActiva ? '#ffffff' : '#fef08a');
+        pxRect(x + 19, baseY - 6, 1, 2, luzActiva ? '#fca5a5' : '#ef4444');
 
         pxRect(x + 3, baseY - 3, 4, 3, '#09090b');
         pxRect(x + 13, baseY - 3, 4, 3, '#09090b');
@@ -976,24 +1018,70 @@
       }
 
       function dibujarAutosEstacionados() {
-        const baseY = 136;
-
-        dibujarAuto8Bit(162, baseY, {
-          cuerpo: '#94a3b8',
-          brillo: '#cbd5e1',
-          sombra: '#475569'
+        autos.forEach(function (auto) {
+          dibujarAuto8Bit(auto.x, auto.baseY, auto.paleta, auto.luz);
         });
+      }
 
-        dibujarAuto8Bit(184, baseY, {
-          cuerpo: '#1e3a8a',
-          brillo: '#3b82f6',
-          sombra: '#172554'
-        });
+      function dibujarLucesAutos() {
+        const sx = canvas.width / VW;
+        const sy = canvas.height / VH;
 
-        dibujarAuto8Bit(206, baseY, {
-          cuerpo: '#18181b',
-          brillo: '#52525b',
-          sombra: '#09090b'
+        autos.forEach(function (auto, idx) {
+          if (!auto.luz) return;
+
+          const hx = auto.x;
+          const hy = auto.baseY - 5;
+          const pulso = 0.88 + 0.12 * Math.sin(frameCount * 0.16 + idx * 1.3);
+
+          const xStart = hx * sx;
+          const yStartTop = (hy - 1.5) * sy;
+          const yStartBot = (hy + 1.5) * sy;
+          const xEnd = (hx - 36) * sx;
+          const yEndTop = (hy - 7) * sy;
+          const yEndBot = (hy + 10) * sy;
+
+          const beamGrad = ctx.createLinearGradient(xStart, hy * sy, xEnd, (hy + 2) * sy);
+          beamGrad.addColorStop(0, 'rgba(255, 251, 235, ' + (0.68 * pulso).toFixed(2) + ')');
+          beamGrad.addColorStop(0.35, 'rgba(254, 240, 138, ' + (0.36 * pulso).toFixed(2) + ')');
+          beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+
+          ctx.fillStyle = beamGrad;
+          ctx.beginPath();
+          ctx.moveTo(xStart, yStartTop);
+          ctx.lineTo(xEnd, yEndTop);
+          ctx.lineTo(xEnd, yEndBot);
+          ctx.lineTo(xStart, yStartBot);
+          ctx.closePath();
+          ctx.fill();
+
+          const haloCx = (hx + 0.5) * sx;
+          const haloCy = hy * sy;
+          const haloR = (8.5 + pulso * 2) * Math.min(sx, sy);
+          const haloGrad = ctx.createRadialGradient(haloCx, haloCy, 0, haloCx, haloCy, haloR);
+          haloGrad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.92 * pulso).toFixed(2) + ')');
+          haloGrad.addColorStop(0.35, 'rgba(254, 240, 138, ' + (0.58 * pulso).toFixed(2) + ')');
+          haloGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = haloGrad;
+          ctx.beginPath();
+          ctx.arc(haloCx, haloCy, haloR, 0, Math.PI * 2);
+          ctx.fill();
+
+          pxRect(hx - 1, auto.baseY - 6, 2, 2, '#ffffff');
+          pxRect(hx - 2, auto.baseY - 5, 1, 1, '#fef08a');
+          pxRect(hx, auto.baseY - 7, 1, 1, '#fef9c3');
+
+          const tx = (auto.x + 19.5) * sx;
+          const ty = (auto.baseY - 5) * sy;
+          const tr = 4.5 * Math.min(sx, sy);
+          const tailGrad = ctx.createRadialGradient(tx, ty, 0, tx, ty, tr);
+          tailGrad.addColorStop(0, 'rgba(248, 113, 113, ' + (0.72 * pulso).toFixed(2) + ')');
+          tailGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+          ctx.fillStyle = tailGrad;
+          ctx.beginPath();
+          ctx.arc(tx, ty, tr, 0, Math.PI * 2);
+          ctx.fill();
+          pxRect(auto.x + 19, auto.baseY - 6, 1, 2, '#fca5a5');
         });
       }
 
@@ -1916,6 +2004,7 @@
 
       function renderizarEscena() {
         dibujarFondoYLucesLaterales();
+        dibujarLucesAutos();
         dibujarArbolNavidad();
         dibujarInterruptor8Bit();
         dibujarParrilla8Bit();
@@ -1987,6 +2076,20 @@
                 return;
               }
             }
+          }
+        }
+
+        for (let i = 0; i < autos.length; i++) {
+          const auto = autos[i];
+          if (vx >= auto.x - 1 && vx <= auto.x + 21 && vy >= auto.baseY - 14 && vy <= auto.baseY) {
+            auto.luz = !auto.luz;
+            if (auto.luz) {
+              tocarEfecto('faro_on');
+              crearDestellos(auto.x, auto.baseY - 5, 5, ['#fef08a', '#ffffff', '#fde047']);
+            } else {
+              tocarEfecto('faro_off');
+            }
+            return;
           }
         }
 
@@ -2087,7 +2190,13 @@
 
       actualizarTextoGuia();
       gameLoop();
-    };
+    }
+
+    if (document.readyState === 'complete') {
+      iniciarAplicacion();
+    } else {
+      window.addEventListener('load', iniciarAplicacion);
+    }
   </script>
 </body>
 </html>
